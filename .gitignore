@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 密钥
+.env
+
+# 媒体与批量分析产物（体积大，不入库；只保留 samples/）
+uploads/
+audio/
+thumbnails/
+result/
+nlp_json/
+整合结果/
+话语功能分析结果/
+话语形式分析结果/
+师生话语分析/
+师生情绪与行为/
+csv_results/
+csv_CV_result/
+CV结果/
+output/
+output_test/
+分析结果/
+教学分析报告/
+radar_chart/
+user_data/
+
+*.wav
+*.mp3
+*.mp4
+*.avi
+*.mov
+*.webm

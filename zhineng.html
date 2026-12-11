@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coze Web SDK 测试页面</title>
+</head>
+<body>
+    <!-- 页面主体内容（无实际渲染元素，仅作为容器） -->
+    <script type="text/javascript">
+        // 创建并加载 Coze Web SDK 脚本
+        var webSdkScript = document.createElement('script');
+        webSdkScript.src = 'https://lf-cdn.coze.cn/obj/unpkg/flow-platform/chat-app-sdk/1.2.0-beta.19/libs/cn/index.js';
+        document.head.appendChild(webSdkScript);
+
+        // 脚本加载完成后初始化 SDK
+        webSdkScript.onload = function () {
+            console.log('Coze Web SDK 加载成功');
+            try {
+                // 初始化聊天客户端
+                new CozeWebSDK.WebChatClient({
+                    "config": {
+                        "type": "app",
+                        "appInfo": {
+                            "appId": "7566292660798062646",
+                            "workflowId": "7566423825094197267"
+                        }
+                    },
+                    "auth": {
+                        "type": "token",
+                        "token": "pat_om4KPNTURuIszGfB3oKLzF2UwmWLXM3EGt5A45SlSN7W2k1t5M3dhEAi0ZxhmrEt", // 请替换为实际有效的 token
+                        onRefreshToken: function () {
+                            console.log('刷新 token');
+                            return "pat_om4KPNTURuIszGfB3oKLzF2UwmWLXM3EGt5A45SlSN7W2k1t5M3dhEAi0ZxhmrEt"; // 请替换为实际的刷新后 token
+                        }
+                    }
+                });
+                console.log('Coze Web SDK 初始化成功');
+            } catch (error) {
+                console.error('Coze Web SDK 初始化失败:', error);
+            }
+        };
+
+        // 脚本加载失败处理
+        webSdkScript.onerror = function () {
+            console.error('Coze Web SDK 加载失败');
+        };
+    </script>
+</body>
+</html>

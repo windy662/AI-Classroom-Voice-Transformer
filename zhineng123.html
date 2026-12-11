@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<body>
+    <!-- 1. 先加载扣子Web SDK -->
+    <script src="https://lf-cdn.coze.cn/obj/unpkg/flow-platform/chat-app-sdk/1.1.0-beta.0/libs/cn/index.js"></script>
+    <!-- 2. 初始化智能体（使用你提供的botId和token） -->
+    <script>
+        // 等待SDK加载完成后再初始化，避免报错
+        window.onload = function() {
+            try {
+                // 初始化AI课堂分析机器人
+                const cozeWebSDK = new CozeWebSDK.WebChatClient({
+                    // 容器：指定智能体加载到哪个元素中
+                    container: document.getElementById('cozeChatWindow'),
+                    // 智能体配置（你的botId已填入）
+                    config: {
+                        botId: '7559457944388501530',  // 你的机器人ID
+                        type: 'bot'                     // 类型固定为'bot'，无需修改
+                    },
+                    // 鉴权配置（你的token已填入）
+                    auth: {
+                        type: 'token',  // 鉴权方式固定为'token'
+                        token: 'pat_om4KPNTURuIszGfB3oKLzF2UwmWLXM3EGt5A45SlSN7W2k1t5M3dhEAi0ZxhmrEt',  // 你的访问令牌
+                        onRefreshToken: () => 'pat_om4KPNTURuIszGfB3oKLzF2UwmWLXM3EGt5A45SlSN7W2k1t5M3dhEAi0ZxhmrEt'  // 备用令牌（与主令牌一致）
+                    },
+                    // 界面配置：优化交互体验
+                    uiConfig: {
+                        showHeader: true,        // 显示机器人头部（含名称/图标）
+                        showSendBtn: true,       // 显示发送按钮
+                        showInput: true,         // 显示输入框
+                        inputPlaceholder: '请输入课堂数据（如师生对话、注意力统计），我会为你分析',  // 输入框提示文字
+                        showClearBtn: true       // 显示清空聊天记录按钮（方便重新测试）
+                    }
+                });
+
+                // 智能体加载成功后，隐藏加载提示
+                cozeWebSDK.on('ready', function() {
+                    document.getElementById('loadingTip').style.display = 'none';
+                });
+
+                // 捕获初始化错误（如token过期、botId错误）
+            } catch (error) {
+                const loadingTip = document.getElementById('loadingTip');
+                loadingTip.innerHTML = `
+                    <img src="https://via.placeholder.com/60x60?text=Error" alt="加载失败">
+                    <p>加载失败：${error.message}</p>
+                    <p style="font-size: 14px; color: #999; margin-top: 10px;">请检查token是否过期或botId是否正确</p>
+                `;
+                console.error('智能体初始化错误：', error);
+            }
+        }
+    </script>
+
+</body>
+</html>
